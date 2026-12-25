@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="light"] {
+  /* Light Mode (Default — Prix warm editorial palette) */
+  --paper: #fcfaff;
+  --card: #ffffff;
+  --wash: #f5f0fa;
+  --wash-compat: #f7f3fb;
+  --pale: #eee4f8;
+  --line: #e3dbe9;
+  --line-strong: #d5cadf;
+  --ink: #30152f;
+  --soft: #57465a;
+  --muted: #695a6e;
+  --accent: #d9f747;
+  --accent-hover: #e2ff53;
+  --accent-border: #bfdc2a;
+  --plum: #763984;
+  --plum-dark: #2b152e;
+  --plum-divider: #553550;
+  --green: #176644;
+  --green-stroke: #228a56;
+  --peach: #ffad82;
+  --stone: #edece7;
+  --stone-ink: #23231e;
+  --night: #100f1b;
+  --work: #1b1823;
+  --cream: #fcf8ed;
+  --harbor-type: #232432;
+  --harbor-detail: #515263;
+  --harbor-accent: #85502b;
+  --harbor-border: #e9dec4;
+  --dot-color: rgba(48, 21, 47, 0.11);
+
+  /* Navbar polarity (Dark floating pill in light mode) */
+  --nav-bg: linear-gradient(180deg, rgba(26, 26, 31, 0.96), rgba(16, 16, 20, 0.96));
+  --nav-border: #2b2b33;
+  --nav-text: #ededef;
+  --nav-link: #c9c9d1;
+  --nav-link-hover: #ffffff;
+  --nav-runner: rgba(255, 255, 255, 0.14);
+  --nav-cta-bg: #f5f5ee;
+  --nav-cta-ink: #141418;
+  --nav-cta-hover: #d9f747;
+
+  /* Featured card polarity */
+  --featured-bg: #141118;
+  --featured-head: #1f1a26;
+  --featured-border: #2b2434;
+  --featured-ink: #ffffff;
+  --featured-sub: #bcb4c7;
+
+  /* Footer horizon */
+  --horizon-grad: linear-gradient(#fcf8ed 2%, #fff4d8 38%, #ffddaf 70%, #fcce92 100%);
+  --grain-opacity: 0.035;
+
+  /* Motion & layout */
+  --ease: cubic-bezier(0.2, 0.68, 0.25, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.27, 1.55, 0.44, 1);
+  --wrap: min(88%, 1320px);
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-body: "Geist", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+/* Dark Mode — Prix signature polarity inversion (Obsidian canvas + Electric Lime pill navbar!) */
+:root[data-theme="dark"] {
+  --paper: #09090d;
+  --card: #121218;
+  --wash: #14131c;
+  --wash-compat: #101016;
+  --pale: #1b1925;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --ink: #f4f2f7;
+  --soft: #b8b3c2;
+  --muted: #8f8a99;
+  --accent: #d9f747;
+  --accent-hover: #e7ff66;
+  --accent-border: #bfdc2a;
+  --plum: #c785d6;
+  --plum-dark: #1d1022;
+  --plum-divider: #432b49;
+  --green: #6be0a3;
+  --green-stroke: #49c988;
+  --stone: #17171f;
+  --stone-ink: #f4f4f0;
+  --cream: #0e0c14;
+  --harbor-type: #f4f1ea;
+  --harbor-detail: #a9a4b5;
+  --harbor-accent: #d9f747;
+  --harbor-border: rgba(255, 255, 255, 0.12);
+  --dot-color: rgba(255, 255, 255, 0.09);
+
+  /* Signature Prix dark-mode lime navbar inversion! */
+  --nav-bg: linear-gradient(180deg, rgba(225, 246, 94, 0.96), rgba(212, 237, 61, 0.96));
+  --nav-border: #b8d326;
+  --nav-text: #14120c;
+  --nav-link: rgba(20, 18, 12, 0.72);
+  --nav-link-hover: #14120c;
+  --nav-runner: rgba(20, 18, 12, 0.1);
+  --nav-cta-bg: #14120c;
+  --nav-cta-ink: #f5f5ee;
+  --nav-cta-hover: #2f1b36;
+
+  /* Signature Prix dark-mode featured white card inversion! */
+  --featured-bg: #fafafa;
+  --featured-head: #f0edf5;
+  --featured-border: #d5cadf;
+  --featured-ink: #141118;
+  --featured-sub: #57465a;
+
+  /* Dusk harbor horizon */
+  --horizon-grad: linear-gradient(#0e0c14 2%, #1d1629 44%, #3c2640 78%, #6e3d34 100%);
+  --grain-opacity: 0.075;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  scrollbar-width: none;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle Palomino film-grain overlay across the viewport */
+.film-grain::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.wrap {
+  width: var(--wrap);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.prix-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 4.9vw, 4.5rem);
+  font-weight: 560;
+  line-height: 1.03;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.prix-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4vw, 3.85rem);
+  font-weight: 550;
+  line-height: 1.05;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.prix-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 430;
+  letter-spacing: -0.025em;
+  font-size: 1.06em;
+}
+
+.prix-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dot-matrix-light {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dot-matrix-plum {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tag-pill {
+  display: inline-block;
+  padding: 0.08em 0.36em 0.14em;
+  border-radius: 0.3em;
+  font-weight: 560;
+  transition: transform 0.25s var(--ease-pop);
+}
+
+.tag-pill.citron {
+  background: var(--accent);
+  color: #261029;
+  transform: rotate(-1.6deg);
+}
+
+.tag-pill.peach {
+  background: var(--peach);
+  color: #261029;
+  transform: rotate(1.5deg);
+}
+
+.tag-pill.framed {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(217, 247, 71, 0.6);
+  color: var(--accent);
+  transform: rotate(-1deg);
+}
+
+.tag-pill:hover {
+  transform: rotate(0deg) translateY(-1px);
+}
+
+.code-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.2em 0.55em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(216, 200, 220, 0.29);
+  color: #fdf8ff;
+  border-radius: 4px;
+  display: inline-block;
+  transition: transform 0.25s var(--ease-pop), border-color 0.25s ease;
+}
+
+.code-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.lime-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 0 0.14em;
+  color: #1f1221 !important;
+}
+
+.lime-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 14% -0.04em 6% -0.04em;
+  background: var(--accent);
+  z-index: -1;
+  transform: rotate(-1.2deg);
+}
+
+/* Signature Animations */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-compat-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-compat-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes signal-flow {
+  0% { stroke-dashoffset: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.pcb-pulse {
+  stroke-dasharray: 0.14 0.86;
+  animation: signal-flow 4.8s linear infinite;
+}
+
+.pcb-pulse-slow {
+  stroke-dasharray: 0.12 0.88;
+  animation: signal-flow 7.4s linear infinite;
+}
+
+.pcb-pulse-reverse {
+  stroke-dasharray: 0.14 0.86;
+  animation: signal-flow 6.2s linear infinite reverse;
+}
+
+@keyframes pen-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.pen-stroke-animate {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pen-draw 0.85s var(--ease-spring) forwards;
+}
+
+@keyframes reel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.reel-ring-spin {
+  animation: reel-spin 16s linear infinite;
+}
+
+.animate-slow-spin {
+  animation: reel-spin 12s linear infinite;
+}
+
+@media (pointer: fine) {
+  body.has-linpack-cursor,
+  body.has-linpack-cursor a,
+  body.has-linpack-cursor button,
+  body.has-linpack-cursor summary,
+  body.has-linpack-cursor input,
+  body.has-linpack-cursor textarea {
+    cursor: none !important;
+  }
+}
+
+.reel-fab:hover .reel-ring-spin {
+  animation-duration: 7.5s;
+}
+
+@keyframes origin-ping {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.85); opacity: 0; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.ping-ring {
+  animation: origin-ping 2.2s ease-out infinite;
+}
+
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float-bob {
+  animation: float-bob 4.5s ease-in-out infinite;
+}
+
+@keyframes sail-drift {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(8px) translateY(-2px); }
+}
+
+.animate-sail {
+  animation: sail-drift 9s ease-in-out infinite;
+}
+
+@keyframes bird-glide {
+  0% { transform: translateX(-20px); }
+  100% { transform: translateX(40px); }
+}
+
+.animate-bird {
+  animation: bird-glide 12s ease-in-out infinite alternate;
+}
+
+@keyframes blink-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink-cursor 1s steps(1) infinite;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-plus {
+  background: var(--accent);
+  border-color: var(--accent-border);
+  color: #261029;
+  transform: rotate(45deg);
+}
+
+::selection {
+  background: var(--accent);
+  color: #14120c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-compat-marquee,
+  .pcb-pulse,
+  .pcb-pulse-slow,
+  .pcb-pulse-reverse,
+  .reel-ring-spin,
+  .ping-ring,
+  .animate-float-bob,
+  .animate-sail,
+  .animate-bird {
+    animation: none !important;
+  }
+}
