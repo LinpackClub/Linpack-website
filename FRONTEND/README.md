@@ -1,4 +1,4 @@
-# LINPACK Club — VIT Bhopal University (Base Redesign)
+# LINPACK Club — VIT Bhopal University 
 
 A minimalist, monochrome editorial website built with **Next.js (App Router)**, **Tailwind CSS v4**, **Framer Motion**, and **Lenis** smooth scrolling — inspired by Palomino's high-contrast black-and-white editorial rhythm.
 
