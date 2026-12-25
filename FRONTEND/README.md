@@ -1,38 +1,52 @@
-# LINPACK Club — VIT Bhopal University 
+# LINPACK Club — Frontend
 
-A minimalist, monochrome editorial website built with **Next.js (App Router)**, **Tailwind CSS v4**, **Framer Motion**, and **Lenis** smooth scrolling — inspired by Palomino's high-contrast black-and-white editorial rhythm.
+Frontend web application for **LINPACK Club (VIT Bhopal University)**, built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and Lenis.
 
-## Routes Included
-- `/` — Editorial landing page (Preloader curtain, Hero, Domains marquee, Selected Events 2×2 showcase, Key Figures counters, sticky stacking Tracks, Our Story split, Member Voices stage, Mega CTA curtain, White curtain-reveal Footer with photo-masked `LINPACK` wordmark).
-- `/gallery` — Filterable Event Archive (`All`, `Competition`, `Educational`, `Entertainment`).
-- `/team` — Faculty Coordinator spotlight & Core Team cards (`/our-team` automatically redirects to `/team`).
-- `/resources` — Live MATLAB, Overleaf/LaTeX starter guides, templates, and research spotlight list.
-- `/contact` — Editorial inquiry form, campus info, membership form link, and social channels.
+## Tech Stack
+- **Framework:** Next.js 15 (App Router) & React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Motion:** Framer Motion & Lenis smooth scroll
+- **Icons:** Lucide React
+- **Fonts:** Bricolage Grotesque, Newsreader, Geist, IBM Plex Mono
 
-## Updating Club Details Later
-Almost everything lives in **one file**:
-- **`src/data/club.ts`** — Club name, hero tagline, stats, events, tracks, testimonials, team roster, resources, and social links. Look for `// TODO:` comments marking fields carried over from the old site that may need updates (Hack Matrix final schedule/venue, LinkedIn URL, exact MatlabVerse date, updated team headshots, resource links).
+## Routes
+| Route | Description |
+| :--- | :--- |
+| `/` | Landing page (hero, domains marquee, about walkthrough, tracks, interactive impact map, event calendar, member voices, query workbench, flagship highlights, team strip, FAQ, footer) |
+| `/gallery` | Filterable event archive and photo gallery |
+| `/team` | Faculty coordinator spotlight and core team roster (`/our-team` redirects here) |
+| `/resources` | MATLAB & Overleaf/LaTeX starter guides and research spotlight |
+| `/contact` | Contact form, campus info, and social links |
 
-### Replacing Imagery
-Swap any file in **`public/images/`** (keeping the same filename) to plug in real club photos:
-- `hero-bg.jpg` — Hero atmospheric background (16:9)
-- `event-hackmatrix.jpg`, `event-matlabverse.jpg`, `event-latent.jpg`, `event-inaugural.jpg` — Event cards & gallery
-- `track-matlab.jpg`, `track-overleaf.jpg`, `track-robotics.jpg`, `track-research.jpg` — Stacking track cards
-- `story-editorial.jpg` — Our Story portrait photo
-- `footer-mask.jpg` — Footer giant `LINPACK` masked texture
+## Project Structure
+```text
+FRONTEND/
+├── public/
+│   └── linpack/          # Club logo, event posters, portraits, and gallery photos
+└── src/
+    ├── app/              # App Router pages, layout, and global theme styles
+    ├── components/
+    │   ├── Navbar.tsx    # Floating pill navbar with light/dark theme toggle
+    │   ├── Footer.tsx    # Contact block, updates form, and footer horizon
+    │   ├── PrixMarks.tsx # Wave dividers, circuit separator, and floating action button
+    │   ├── SmoothScroll.tsx
+    │   └── prix/         # Loader, cursor, scroll bar, theme provider, and homepage sections
+    └── data/
+        └── club.ts       # Centralized club content, events, team, resources, and FAQ responses
+```
 
-### Wiring Up the Contact Form
-Update `handleSubmit` in `src/app/contact/page.tsx` with your preferred provider (Formspree, Resend, or a Next.js API route).
+## Theme & Customization
+- **Themes:** Dark mode by default (`data-theme="dark"`), switchable to light mode via the navbar toggle and persisted in `localStorage`.
+- **Content:** Update club text, events, team roster, links, and resources in `src/data/club.ts`.
+- **Media:** Replace assets inside `public/linpack/` keeping matching filenames.
 
-## Local Development
+## Commands
 ```bash
+cd FRONTEND
 npm install
-npm run dev
+npm run dev      # Start local development server (http://localhost:3000)
+npm run build    # Create production build
+npm run start    # Serve production build
+npm run lint     # Run ESLint
 ```
-
-## Build & Deploy to Vercel
-```bash
-npm run build
-npm start
-```
-Push this folder to your new GitHub repository and import it into Vercel — zero extra config required.
