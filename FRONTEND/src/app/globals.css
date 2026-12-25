@@ -68,6 +68,12 @@
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 
+@media (max-width: 639px) {
+  :root {
+    --wrap: min(92%, 1320px);
+  }
+}
+
 /* Dark Mode — Prix signature polarity inversion (Obsidian canvas + Electric Lime pill navbar!) */
 :root[data-theme="dark"] {
   --paper: #09090d;

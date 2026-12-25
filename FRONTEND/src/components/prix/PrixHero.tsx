@@ -78,7 +78,7 @@ export function PrixHero() {
             </span>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-1 transition-colors hover:opacity-75"
+              className="inline-flex min-h-[36px] items-center gap-1 transition-colors hover:opacity-75"
               style={{ color: "var(--ink)" }}
             >
               View gallery <ArrowUpRight className="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ export function PrixHero() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11.5px] font-medium transition-colors hover:border-[#d9f747]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11.5px] font-medium transition-colors hover:border-[#d9f747]"
                 style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Reset
@@ -133,7 +133,7 @@ export function PrixHero() {
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? "Resume animation" : "Pause animation"}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors hover:border-[#d9f747]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors hover:border-[#d9f747]"
                 style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
               >
                 {paused ? <Play className="h-3.5 w-3.5 fill-current" /> : <Pause className="h-3.5 w-3.5" />}

@@ -58,7 +58,7 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 pl-1.5 pr-2 whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-2.5 pl-1.5 pr-2 whitespace-nowrap"
             style={{ color: "var(--nav-text)" }}
           >
             <img src={SITE.logo} alt="LINPACK Club" className="h-7 w-7 object-contain" />

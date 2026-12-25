@@ -47,23 +47,26 @@ export default function TeamPage() {
               </div>
               <a
                 href={`mailto:${faculty.email}`}
-                className="inline-flex w-fit items-center gap-2 text-sm text-[#d9f747] hover:underline"
+                className="inline-flex min-h-[36px] w-fit items-center gap-2 text-sm text-[#d9f747] hover:underline break-all"
               >
-                <Mail className="h-4 w-4" /> {faculty.email}
+                <Mail className="h-4 w-4 shrink-0" /> {faculty.email}
               </a>
             </div>
           </section>
         )}
 
-        {/* Core Team Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Core Team Grid (1 col on mobile/tablet so emails never truncate; 2 cols on desktop) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {core.map((m) => (
             <article
               key={m.id}
               className="grid grid-cols-1 sm:grid-cols-12 border overflow-hidden transition-colors hover:border-[#d9f747]"
               style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
             >
-              <div className="sm:col-span-5 relative min-h-[260px]" style={{ background: m.isCutout ? "#ffffff" : "var(--wash)" }}>
+              <div
+                className="sm:col-span-5 relative aspect-[4/3] sm:aspect-auto sm:min-h-[260px]"
+                style={{ background: m.isCutout ? "#ffffff" : "var(--wash)" }}
+              >
                 <img
                   src={m.image}
                   alt={m.name}
@@ -93,13 +96,13 @@ export default function TeamPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-1.5 border-t pt-4 text-[13px]" style={{ borderColor: "var(--line)", color: "var(--soft)" }}>
-                  <a href={`mailto:${m.email}`} className="inline-flex items-center gap-2 hover:text-[#763984]">
+                <div className="flex flex-col gap-1 border-t pt-3.5 text-[13px]" style={{ borderColor: "var(--line)", color: "var(--soft)" }}>
+                  <a href={`mailto:${m.email}`} className="inline-flex min-h-[32px] items-center gap-2 hover:text-[#763984] break-all">
                     <Mail className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{m.email}</span>
+                    <span>{m.email}</span>
                   </a>
                   {m.phone && (
-                    <a href={`tel:${m.phone.replace(/\s+/g, "")}`} className="inline-flex items-center gap-2 hover:text-[#763984]">
+                    <a href={`tel:${m.phone.replace(/\s+/g, "")}`} className="inline-flex min-h-[32px] items-center gap-2 hover:text-[#763984]">
                       <Phone className="h-3.5 w-3.5 shrink-0" />
                       <span>{m.phone}</span>
                     </a>

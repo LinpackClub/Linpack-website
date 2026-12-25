@@ -104,7 +104,7 @@ export function JourneySection() {
             <button
               type="button"
               onClick={() => setAutoPlay((p) => !p)}
-              className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono-tech text-[10.5px] uppercase tracking-[0.1em] transition-colors"
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono-tech text-[10.5px] uppercase tracking-[0.1em] transition-colors"
               style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
             >
               {autoPlay ? (

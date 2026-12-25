@@ -93,13 +93,13 @@ export function HeroReadoutCard({
         <button
           type="button"
           onClick={onNext}
-          className="rounded-full bg-[#d9f747] px-4 py-1.5 text-[12.5px] font-semibold text-[#14120c] transition-all hover:bg-[#e5ff64] active:scale-[0.97]"
+          className="inline-flex min-h-[36px] items-center rounded-full bg-[#d9f747] px-4 py-1.5 text-[12.5px] font-semibold text-[#14120c] transition-all hover:bg-[#e5ff64] active:scale-[0.97]"
         >
           Next metric
         </button>
         <Link
           href="/#impact-map"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-[12.5px] font-medium text-white/90 hover:border-[#d9f747] hover:text-[#d9f747] transition-colors"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-[12.5px] font-medium text-white/90 hover:border-[#d9f747] hover:text-[#d9f747] transition-colors"
         >
           <Play className="h-3 w-3 fill-current" /> Impact map
         </Link>

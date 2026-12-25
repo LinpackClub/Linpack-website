@@ -77,7 +77,7 @@ export function FloatingFab() {
     <Link
       href="/#ask"
       aria-label="Ask LINPACK"
-      className="reel-fab group hidden md:flex fixed bottom-6 right-6 z-40 h-[62px] w-[62px] items-center justify-center rounded-full border border-white/15 bg-[#101014]/90 text-white shadow-[0_14px_34px_rgba(24,14,30,0.28)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-[#d9f747] hover:text-[#101014] hover:border-[#bfdc2a]"
+      className="reel-fab group hidden lg:flex fixed bottom-6 right-6 z-40 h-[62px] w-[62px] items-center justify-center rounded-full border border-white/15 bg-[#101014]/90 text-white shadow-[0_14px_34px_rgba(24,14,30,0.28)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:bg-[#d9f747] hover:text-[#101014] hover:border-[#bfdc2a]"
     >
       <svg viewBox="0 0 100 100" className="reel-ring-spin absolute inset-0 h-full w-full p-1">
         <defs>

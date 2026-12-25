@@ -31,7 +31,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 flex flex-col gap-8">
             <div>
               <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] mb-2" style={{ color: "var(--muted)" }}>Email</p>
-              <a href={`mailto:${SITE.email}`} className="text-xl font-medium hover:opacity-80" style={{ color: "var(--ink)" }}>
+              <a href={`mailto:${SITE.email}`} className="inline-flex min-h-[36px] items-center text-lg sm:text-xl font-medium hover:opacity-80 break-all" style={{ color: "var(--ink)" }}>
                 {SITE.email}
               </a>
             </div>
@@ -49,7 +49,7 @@ export default function ContactPage() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border px-4 py-1.5 text-xs font-medium transition-colors hover:border-[#d9f747]"
+                    className="inline-flex min-h-[36px] items-center rounded-full border px-4 py-1.5 text-xs font-medium transition-colors hover:border-[#d9f747]"
                     style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
                   >
                     {s.label}

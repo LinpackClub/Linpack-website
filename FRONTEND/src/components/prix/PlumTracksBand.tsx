@@ -158,9 +158,9 @@ function InteractiveTrackCard({ card, idx }: { card: TrackCardData; idx: number 
           <MicroDiagram type={card.diagram} />
         </div>
 
-        <h3 className="mt-4 font-display text-2xl sm:text-3xl font-medium tracking-[-0.03em] leading-snug text-[#fdf8ff]">
+        <h3 className="mt-4 font-display text-[1.45rem] sm:text-3xl font-medium tracking-[-0.03em] leading-[1.25] text-[#fdf8ff]">
           {card.titleBefore}
-          <span className={`tag-pill ${card.tagClass}`}>{card.tag}</span>
+          <span className={`tag-pill mx-0.5 whitespace-nowrap ${card.tagClass}`}>{card.tag}</span>
           {card.titleAfter}
         </h3>
         <p className="mt-4 text-[15px] leading-relaxed text-[#d8c8dc]">

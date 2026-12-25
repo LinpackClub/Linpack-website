@@ -135,12 +135,12 @@ export function CalendarImpactSection() {
             >
               <ArrowRight className="h-4 w-4" />
             </button>
-            <h3 className="ml-2 font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] tabular-nums" style={{ color: "var(--ink)" }}>
+            <h3 className="ml-2 whitespace-nowrap font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] tabular-nums" style={{ color: "var(--ink)" }}>
               {MONTHS[viewMonth]} {viewYear}
             </h3>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             {QUICK_JUMPS.map((q) => {
               const active = viewYear === q.year && viewMonth === q.month;
               return (
@@ -148,7 +148,7 @@ export function CalendarImpactSection() {
                   key={q.label}
                   type="button"
                   onClick={() => jumpTo(q.year, q.month)}
-                  className={`rounded-full border px-3.5 py-1.5 font-mono-tech text-[11px] font-medium transition-all ${
+                  className={`min-h-[36px] rounded-full border px-3.5 py-1.5 font-mono-tech text-[11px] font-medium transition-colors whitespace-nowrap ${
                     active ? "border-[#bfdc2a] bg-[#d9f747] text-[#14120c]" : ""
                   }`}
                   style={
@@ -164,8 +164,8 @@ export function CalendarImpactSection() {
           </div>
         </div>
 
-        {/* Desktop 7-Column Calendar Grid */}
-        <div className="hidden md:block border-x overflow-hidden" style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}>
+        {/* Desktop 7-Column Calendar Grid (lg+ so 768px tablet never truncates titles!) */}
+        <div className="hidden lg:block border-x overflow-hidden" style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}>
           <div className="grid grid-cols-7 border-b" style={{ borderColor: "var(--line)", background: "var(--paper)" }}>
             {WEEKDAYS.map((wd) => (
               <div key={wd} className="py-2.5 px-3 font-mono-tech text-[10.5px] uppercase tracking-[0.12em]" style={{ color: "var(--muted)" }}>
@@ -224,9 +224,9 @@ export function CalendarImpactSection() {
           </div>
         </div>
 
-        {/* Mobile Agenda List View (theme-aware, zero truncation!) */}
+        {/* Mobile & Tablet Agenda List View (theme-aware, zero truncation!) */}
         <div
-          className="md:hidden border-x border-b divide-y"
+          className="lg:hidden border-x border-b divide-y"
           style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
         >
           {monthEvents.length === 0 ? (

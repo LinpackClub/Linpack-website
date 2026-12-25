@@ -72,9 +72,15 @@ export function PalominoScrollCta() {
           </motion.span>
         </Link>
 
-        <p className="mt-8 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/45">
-          Workshops · Hackathons · Research · Membership
-        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/45">
+          <span>Workshops</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span>Hackathons</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span>Research</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span>Membership</span>
+        </div>
       </motion.div>
     </section>
   );

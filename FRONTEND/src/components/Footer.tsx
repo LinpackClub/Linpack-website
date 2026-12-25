@@ -68,7 +68,7 @@ export function Footer() {
 
           <div className="lg:col-span-5 lg:col-start-8 flex flex-col justify-end gap-5">
             <div className="flex flex-col gap-1.5 text-[15px]">
-              <a href={`mailto:${SITE.email}`} className="w-fit font-medium hover:underline" style={{ color: "var(--harbor-accent)" }}>
+              <a href={`mailto:${SITE.email}`} className="inline-flex min-h-[36px] w-fit items-center font-medium hover:underline" style={{ color: "var(--harbor-accent)" }}>
                 {SITE.email}
               </a>
               <p style={{ color: "var(--harbor-detail)" }}>
@@ -129,23 +129,23 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-2 flex flex-col gap-2.5 text-sm">
+          <div className="md:col-span-2 flex flex-col gap-1 text-sm">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] mb-1" style={{ color: "var(--harbor-accent)" }}>Explore</p>
-            <Link href="/#about" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">About</Link>
-            <Link href="/#tracks" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">Tracks</Link>
-            <Link href="/#events" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">Events</Link>
-            <Link href="/#ask" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">Ask LINPACK</Link>
+            <Link href="/#about" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85">About</Link>
+            <Link href="/#tracks" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85">Tracks</Link>
+            <Link href="/#events" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85">Events</Link>
+            <Link href="/#ask" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85">Ask LINPACK</Link>
           </div>
 
-          <div className="md:col-span-3 flex flex-col gap-2.5 text-sm">
+          <div className="md:col-span-3 flex flex-col gap-1 text-sm">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] mb-1" style={{ color: "var(--harbor-accent)" }}>Resources</p>
-            <Link href="/gallery" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">Event Gallery</Link>
-            <Link href="/team" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">Leadership Team</Link>
-            <Link href="/resources" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">MATLAB &amp; Overleaf Hub</Link>
-            <Link href="/contact" style={{ color: "var(--harbor-detail)" }} className="hover:opacity-100 opacity-85">Contact</Link>
+            <Link href="/gallery" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85">Event Gallery</Link>
+            <Link href="/team" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85">Leadership Team</Link>
+            <Link href="/resources" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85 whitespace-nowrap">MATLAB &amp; Overleaf Hub</Link>
+            <Link href="/contact" style={{ color: "var(--harbor-detail)" }} className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85">Contact</Link>
           </div>
 
-          <div className="md:col-span-2 flex flex-col gap-2.5 text-sm">
+          <div className="md:col-span-2 flex flex-col gap-1 text-sm">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] mb-1" style={{ color: "var(--harbor-accent)" }}>Connect</p>
             {SITE.socials.map((s) => (
               <a
@@ -154,7 +154,7 @@ export function Footer() {
                 target={s.href.startsWith("http") ? "_blank" : undefined}
                 rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 style={{ color: "var(--harbor-detail)" }}
-                className="hover:opacity-100 opacity-85"
+                className="inline-flex min-h-[32px] items-center hover:opacity-100 opacity-85"
               >
                 {s.label}
               </a>

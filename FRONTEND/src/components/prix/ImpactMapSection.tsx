@@ -59,7 +59,7 @@ export function ImpactMapSection() {
 
         {/* INTERACTIVE NODE-GRAPH PIPELINE */}
         <div className="relative mx-auto max-w-[1160px]">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-3 lg:gap-6 lg:grid-cols-12">
             {/* LEFT INPUT CARDS */}
             <div className="lg:col-span-3 flex flex-col gap-5">
               {/* Interactive Stepper Card with warm radiant orange rim */}

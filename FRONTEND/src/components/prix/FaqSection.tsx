@@ -62,15 +62,15 @@ export function FaqSection() {
           </div>
 
           <div
-            className="flex items-center gap-2 rounded-xl border px-3.5 py-2 w-full md:w-72"
+            className="flex items-center gap-2 rounded-xl border px-3.5 py-2.5 w-full md:w-72"
             style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
           >
-            <Search className="h-4 w-4" style={{ color: "var(--muted)" }} />
+            <Search className="h-4 w-4 shrink-0" style={{ color: "var(--muted)" }} />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search questions..."
-              className="w-full bg-transparent text-sm focus:outline-none"
+              className="w-full min-h-[24px] bg-transparent text-sm focus:outline-none"
               style={{ color: "var(--ink)" }}
             />
           </div>
@@ -85,7 +85,7 @@ export function FaqSection() {
                 key={c}
                 type="button"
                 onClick={() => setCat(c)}
-                className={`rounded-full border px-4 py-1.5 font-mono-tech text-[11px] font-medium transition-all ${
+                className={`min-h-[36px] rounded-full border px-4 py-1.5 font-mono-tech text-[11px] font-medium transition-colors ${
                   selected ? "bg-[#d9f747] border-[#bfdc2a] text-[#14120c]" : ""
                 }`}
                 style={

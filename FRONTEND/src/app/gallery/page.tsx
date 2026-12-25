@@ -27,7 +27,7 @@ export default function GalleryPage() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-8 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
             {FILTERS.map((cat) => {
               const selected = active === cat;
               return (
@@ -35,7 +35,7 @@ export default function GalleryPage() {
                   key={cat}
                   type="button"
                   onClick={() => setActive(cat)}
-                  className={`rounded-full border px-4 py-2 font-mono-tech text-[11px] font-medium ${
+                  className={`min-h-[38px] rounded-full border px-4 py-2 font-mono-tech text-[11px] font-medium whitespace-nowrap ${
                     selected ? "bg-[#d9f747] border-[#bfdc2a] text-[#14120c]" : ""
                   }`}
                   style={
