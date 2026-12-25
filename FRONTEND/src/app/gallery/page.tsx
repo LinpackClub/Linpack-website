@@ -8,11 +8,6 @@ const FILTERS = ["All", "Competition", "Educational", "Entertainment"] as const;
 
 export default function GalleryPage() {
   const [active, setActive] = useState<(typeof FILTERS)[number]>("All");
-  const filtered =
-    active === "All"
-      ? GALLERY_EVENTS
-      : GALLERY_EVENTS.filter((e) => e.category === active);
-
   return (
     <div className="pt-12 pb-24 dot-matrix-light transition-colors duration-300" style={{ background: "var(--paper)" }}>
       <div className="wrap">
@@ -40,7 +35,7 @@ export default function GalleryPage() {
                   key={cat}
                   type="button"
                   onClick={() => setActive(cat)}
-                  className={`rounded-full border px-4 py-2 font-mono-tech text-[11px] font-medium transition-colors duration-150 ${
+                  className={`rounded-full border px-4 py-2 font-mono-tech text-[11px] font-medium ${
                     selected ? "bg-[#d9f747] border-[#bfdc2a] text-[#14120c]" : ""
                   }`}
                   style={
@@ -57,11 +52,15 @@ export default function GalleryPage() {
         </div>
 
         <div className="flex flex-col gap-12">
-          {filtered.map((ev) => (
+          {GALLERY_EVENTS.map((ev) => {
+            const isVisible = active === "All" || ev.category === active;
+            return (
             <article
               key={ev.id}
               id={ev.slug}
-              className="scroll-mt-24 border p-6 sm:p-8 shadow-[0_14px_38px_rgba(0,0,0,0.08)]"
+              className={`scroll-mt-24 border p-6 sm:p-8 shadow-[0_14px_38px_rgba(0,0,0,0.08)] ${
+                isVisible ? "block" : "hidden"
+              }`}
               style={{ borderColor: "var(--line-strong)", background: "var(--card)", color: "var(--ink)" }}
             >
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 mb-8">
@@ -121,14 +120,15 @@ export default function GalleryPage() {
                     <img
                       src={src}
                       alt={`${ev.title} photo ${i + 1}`}
-                      decoding="async"
+                      decoding="sync"
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu [backface-visibility:hidden]"
                     />
                   </div>
                 ))}
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-16 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-t pt-10" style={{ borderColor: "var(--line)" }}>
