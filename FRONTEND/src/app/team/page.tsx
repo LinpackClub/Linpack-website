@@ -63,13 +63,13 @@ export default function TeamPage() {
               className="grid grid-cols-1 sm:grid-cols-12 border overflow-hidden transition-colors hover:border-[#d9f747]"
               style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
             >
-              <div className="sm:col-span-5 relative min-h-[260px]" style={{ background: m.isCutout ? "#f8f7fa" : "var(--wash)" }}>
+              <div className="sm:col-span-5 relative min-h-[260px]" style={{ background: m.isCutout ? "#ffffff" : "var(--wash)" }}>
                 <img
                   src={m.image}
                   alt={m.name}
                   className={`h-full w-full ${
                     m.isCutout
-                      ? "object-contain object-bottom pt-4"
+                      ? "object-contain object-bottom"
                       : "object-cover"
                   }`}
                   style={!m.isCutout ? { objectPosition: m.objectPosition || "50% 18%" } : undefined}

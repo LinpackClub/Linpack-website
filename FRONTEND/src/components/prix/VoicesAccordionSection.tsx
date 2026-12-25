@@ -152,74 +152,89 @@ export function VoicesAccordionSection() {
                     setActive(i);
                   }
                 }}
-                className={`relative overflow-hidden rounded-[16px] border cursor-pointer ${
+                className={`relative overflow-hidden rounded-[16px] border cursor-pointer transform-gpu [backface-visibility:hidden] ${
                   isOpen
                     ? "md:flex-[1_1_auto] shadow-[0_18px_46px_rgba(0,0,0,0.1)]"
                     : "md:flex-[0_0_112px] h-20 md:h-auto hover:border-[#d9f747]"
                 }`}
                 style={{
-                  transition: "flex 0.56s cubic-bezier(0.22, 1, 0.36, 1)",
+                  transition: "flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease",
                   borderColor: isOpen ? "var(--line-strong)" : "var(--line)",
                   background: isOpen ? "var(--card)" : "var(--pale)",
                 }}
               >
-                {isOpen ? (
-                  <div className="relative grid h-full grid-cols-1 md:grid-cols-12">
-                    <div className="md:col-span-7 flex flex-col justify-between gap-6 p-7 sm:p-9">
-                      <div>
-                        <span className="inline-block rounded-sm bg-[#d9f747] px-2.5 py-0.5 font-mono-tech text-[10.5px] font-semibold uppercase text-[#261029]">
-                          {v.tag}
-                        </span>
-                        <blockquote className="mt-5 font-editorial text-xl sm:text-2xl leading-[1.35]" style={{ color: "var(--ink)" }}>
-                          &ldquo;{v.quote}&rdquo;
-                        </blockquote>
-                      </div>
-                      <div>
-                        <p className="font-display text-base font-semibold" style={{ color: "var(--ink)" }}>
-                          {v.name}
-                        </p>
-                        <p className="text-xs font-mono-tech" style={{ color: "var(--muted)" }}>
-                          {v.role}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="md:col-span-5 relative min-h-[200px] md:min-h-full overflow-hidden" style={{ background: "var(--wash)" }}>
-                      <img
-                        src={v.image}
-                        alt={v.name}
-                        className="h-full w-full object-cover object-top"
-                      />
-                      <div
-                        className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-20"
-                        style={{ background: "linear-gradient(to right, var(--card), transparent)" }}
-                      />
-                    </div>
-
-                    {/* Live auto-advance progress bar */}
-                    {!hovered && (
-                      <motion.span
-                        key={`voice-prog-${active}`}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
-                        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#d9f747]"
-                      />
-                    )}
-                  </div>
-                ) : (
-                  <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
-                    <img
-                      src={v.image}
-                      alt={v.name}
-                      className="h-full w-full object-cover object-top grayscale opacity-65 transition-all hover:opacity-90 hover:grayscale-0"
-                    />
-                    <div className="absolute inset-0 bg-[#140d18]/45" />
-                    <span className="relative z-10 px-2 font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-white md:-rotate-90 md:whitespace-nowrap">
+                {/* Collapsed portrait layer stays full-bleed with centered label (zero side shift or clipping!) */}
+                <div
+                  className={`absolute inset-0 transition-opacity duration-300 ${
+                    isOpen ? "opacity-0 pointer-events-none" : "opacity-100"
+                  }`}
+                >
+                  <img
+                    src={v.image}
+                    alt=""
+                    aria-hidden="true"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover object-top grayscale opacity-65 transition-all duration-300 hover:opacity-90 hover:grayscale-0 transform-gpu [backface-visibility:hidden]"
+                  />
+                  <div className="absolute inset-0 bg-[#140d18]/45" />
+                  <div className="absolute inset-0 flex items-center justify-center px-2">
+                    <span className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.18em] text-white md:-rotate-90 md:whitespace-nowrap drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]">
                       {v.name.split(" ")[0]}
                     </span>
                   </div>
-                )}
+                </div>
+
+                {/* Expanded quote + portrait layer */}
+                <div
+                  className={`grid h-full grid-cols-1 md:grid-cols-12 transition-opacity duration-300 ${
+                    isOpen
+                      ? "relative opacity-100"
+                      : "absolute inset-0 opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <div className="md:col-span-7 flex flex-col justify-between gap-6 p-7 sm:p-9">
+                    <div>
+                      <span className="inline-block rounded-sm bg-[#d9f747] px-2.5 py-0.5 font-mono-tech text-[10.5px] font-semibold uppercase text-[#261029]">
+                        {v.tag}
+                      </span>
+                      <blockquote className="mt-5 font-editorial text-xl sm:text-2xl leading-[1.35]" style={{ color: "var(--ink)" }}>
+                        &ldquo;{v.quote}&rdquo;
+                      </blockquote>
+                    </div>
+                    <div>
+                      <p className="font-display text-base font-semibold" style={{ color: "var(--ink)" }}>
+                        {v.name}
+                      </p>
+                      <p className="text-xs font-mono-tech" style={{ color: "var(--muted)" }}>
+                        {v.role}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="md:col-span-5 relative min-h-[200px] md:min-h-full overflow-hidden transform-gpu [backface-visibility:hidden]" style={{ background: "var(--wash)" }}>
+                    <img
+                      src={v.image}
+                      alt={v.name}
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transform-gpu [backface-visibility:hidden]"
+                    />
+                    <div
+                      className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-20"
+                      style={{ background: "linear-gradient(to right, var(--card), transparent)" }}
+                    />
+                  </div>
+
+                  {/* Live auto-advance progress bar */}
+                  {isOpen && !hovered && (
+                    <motion.span
+                      key={`voice-prog-${active}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
+                      className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#d9f747]"
+                    />
+                  )}
+                </div>
               </div>
             );
           })}

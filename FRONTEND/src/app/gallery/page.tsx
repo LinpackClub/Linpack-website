@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { GALLERY_EVENTS, SITE } from "@/data/club";
 
@@ -41,7 +40,7 @@ export default function GalleryPage() {
                   key={cat}
                   type="button"
                   onClick={() => setActive(cat)}
-                  className={`rounded-full border px-4 py-2 font-mono-tech text-[11px] font-medium transition-all ${
+                  className={`rounded-full border px-4 py-2 font-mono-tech text-[11px] font-medium transition-colors duration-150 ${
                     selected ? "bg-[#d9f747] border-[#bfdc2a] text-[#14120c]" : ""
                   }`}
                   style={
@@ -112,28 +111,20 @@ export default function GalleryPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 overflow-x-clip">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {ev.photos.map((src, i) => (
-                  <motion.div
+                  <div
                     key={src}
-                    initial={{
-                      opacity: 0,
-                      x: i % 4 === 0 ? -34 : i % 4 === 3 ? 34 : 0,
-                      scale: 0.82,
-                    }}
-                    whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.12 }}
-                    transition={{ duration: 0.55, delay: (i % 4) * 0.06, type: "spring", stiffness: 220, damping: 24 }}
-                    className="group relative aspect-[4/3] overflow-hidden border"
+                    className="group relative aspect-[4/3] overflow-hidden border transform-gpu [backface-visibility:hidden]"
                     style={{ borderColor: "var(--line)", background: "var(--wash)" }}
                   >
                     <img
                       src={src}
                       alt={`${ev.title} photo ${i + 1}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu [backface-visibility:hidden]"
                     />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </article>

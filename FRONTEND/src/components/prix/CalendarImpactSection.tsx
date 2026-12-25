@@ -305,8 +305,8 @@ export function CalendarImpactSection() {
                 </div>
 
                 <div className="lg:col-span-3">
-                  <div className="aspect-[4/3] overflow-hidden border" style={{ borderColor: "var(--line)", background: "var(--wash)" }}>
-                    <img src={selected.image} alt={selected.title} className="h-full w-full object-cover" />
+                  <div className="aspect-[4/3] overflow-hidden border transform-gpu [backface-visibility:hidden]" style={{ borderColor: "var(--line)", background: "var(--wash)" }}>
+                    <img src={selected.image} alt={selected.title} decoding="async" className="h-full w-full object-cover transform-gpu [backface-visibility:hidden]" />
                   </div>
                 </div>
 

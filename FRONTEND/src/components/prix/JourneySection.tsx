@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Check, Pause, Play, RotateCcw } from "lucide-react";
 
 const STEPS = [
@@ -181,74 +181,78 @@ export function JourneySection() {
             })}
           </motion.div>
 
-          {/* Right: Dotted Workspace Preview Card sliding in from RIGHT + popping out */}
+          {/* Right: Dotted Workspace Preview Card (persistently mounted — zero blank-frame flicker!) */}
           <motion.div
-            initial={{ opacity: 0, x: 56, scale: 0.92 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.78, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 rounded-[20px] border dot-matrix-light p-5 sm:p-7"
             style={{ borderColor: "var(--line-strong)", background: "var(--wash)" }}
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.num}
-                initial={{ opacity: 0, clipPath: "inset(6% 0% 0% 0%)" }}
-                animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden rounded-[14px] border shadow-[0_14px_38px_rgba(0,0,0,0.1)]"
-                style={{ borderColor: "var(--line)", background: "var(--card)" }}
+            <div
+              className="overflow-hidden rounded-[14px] border shadow-[0_14px_38px_rgba(0,0,0,0.1)]"
+              style={{ borderColor: "var(--line)", background: "var(--card)" }}
+            >
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5"
+                style={{ borderColor: "var(--line)" }}
               >
-                <div
-                  className="flex items-center justify-between border-b px-5 py-3.5"
-                  style={{ borderColor: "var(--line)" }}
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.1em]" style={{ color: "var(--plum)" }}>
+                  Step {current.num} · {current.badge}
+                </span>
+                <span className="rounded-full bg-[#d9f747] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#261029]">
+                  {current.metric}
+                </span>
+              </div>
+
+              {/* All 4 step images stay mounted & pre-decoded, crossfading purely on opacity */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#15151d] transform-gpu [backface-visibility:hidden]">
+                {STEPS.map((step, i) => {
+                  const isActive = i === active;
+                  return (
+                    <img
+                      key={step.num}
+                      src={step.image}
+                      alt={step.title}
+                      decoding="async"
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out transform-gpu [backface-visibility:hidden] ${
+                        isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <code
+                  className="rounded-md border px-3 py-1.5 font-mono-tech text-[12px]"
+                  style={{ borderColor: "var(--line-strong)", background: "var(--wash)", color: "var(--ink)" }}
                 >
-                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.1em]" style={{ color: "var(--plum)" }}>
-                    Step {current.num} · {current.badge}
-                  </span>
-                  <span className="rounded-full bg-[#d9f747] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#261029]">
-                    {current.metric}
-                  </span>
-                </div>
+                  {current.code}
+                  <span className="cursor-blink ml-1 inline-block h-3 w-1.5 bg-[#d9f747] align-middle" />
+                </code>
 
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#15151d]">
-                  <motion.img
-                    key={`img-${current.num}`}
-                    initial={{ scale: 1.07 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                    src={current.image}
-                    alt={current.title}
-                    className="h-full w-full object-cover object-center"
-                  />
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActive(0)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[#d9f747]"
+                    style={{ borderColor: "var(--line-strong)", color: "var(--soft)" }}
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" /> Start over
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActive((active + 1) % STEPS.length)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#30152f] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#763984] transition-colors"
+                  >
+                    Next <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
-
-                <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-                  <code className="rounded-md border border-[#e3dbe9] bg-[#f7f3fb] px-3 py-1.5 font-mono-tech text-[12px] text-[#30152f]">
-                    {current.code}
-                    <span className="cursor-blink ml-1 inline-block h-3 w-1.5 bg-[#763984] align-middle" />
-                  </code>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActive(0)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#e3dbe9] px-3 py-1.5 text-xs font-medium text-[#57465a] hover:border-[#30152f] hover:text-[#30152f]"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" /> Start over
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActive((active + 1) % STEPS.length)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#30152f] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#763984] transition-colors"
-                    >
-                      Next <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

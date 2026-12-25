@@ -50,14 +50,15 @@ export function HighlightsTeamSection() {
           </Link>
         </div>
 
-        {/* Sharp-edged 1+3 card grid with dramatic LEFT / POP-OUT / RIGHT scroll choreography */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-4 overflow-x-clip">
-          {/* Featured Card — glides in from LEFT */}
+        {/* Sharp-edged 1+3 card grid with smooth GPU-composited reveals (zero flicker/tilt!) */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-4">
+          {/* Featured Card */}
           <motion.div
-            initial={{ opacity: 0, x: -64, scale: 0.9, rotate: -2 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
-            viewport={{ once: true, amount: 0.14 }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="transform-gpu [backface-visibility:hidden]"
           >
             <Link
               href={`/gallery#${featured.slug}`}
@@ -83,11 +84,12 @@ export function HighlightsTeamSection() {
                     {featured.date}
                   </span>
                 </div>
-                <div className="aspect-[4/3] overflow-hidden bg-black">
+                <div className="aspect-[4/3] overflow-hidden bg-black transform-gpu [backface-visibility:hidden]">
                   <img
                     src={featured.poster}
                     alt={featured.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu [backface-visibility:hidden]"
                   />
                 </div>
                 <div className="p-5">
@@ -107,18 +109,15 @@ export function HighlightsTeamSection() {
             </Link>
           </motion.div>
 
-          {/* 3 Theme-aware Sharp-edged Cards — pop out & fly from RIGHT */}
+          {/* 3 Theme-aware Sharp-edged Cards */}
           {others.map((ev, idx) => (
             <motion.div
               key={ev.id}
-              initial={
-                idx === 2
-                  ? { opacity: 0, x: 64, scale: 0.9, rotate: 2 }
-                  : { opacity: 0, y: 42, scale: 0.84 }
-              }
-              whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
-              viewport={{ once: true, amount: 0.14 }}
-              transition={{ duration: 0.68, delay: (idx + 1) * 0.08, type: "spring", stiffness: 200, damping: 24 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.45, delay: (idx + 1) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="transform-gpu [backface-visibility:hidden]"
             >
               <Link
                 href={`/gallery#${ev.slug}`}
@@ -141,11 +140,12 @@ export function HighlightsTeamSection() {
                       {ev.participants}
                     </span>
                   </div>
-                  <div className="aspect-[4/3] overflow-hidden" style={{ background: "var(--wash)" }}>
+                  <div className="aspect-[4/3] overflow-hidden transform-gpu [backface-visibility:hidden]" style={{ background: "var(--wash)" }}>
                     <img
                       src={ev.poster}
                       alt={ev.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu [backface-visibility:hidden]"
                     />
                   </div>
                   <div className="p-5">
@@ -193,29 +193,27 @@ export function HighlightsTeamSection() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 overflow-x-clip">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {TEAM.map((m, i) => (
               <motion.div
                 key={m.id}
-                initial={
-                  i === 0
-                    ? { opacity: 0, x: -58, rotate: -3, scale: 0.88 }
-                    : i === 4
-                      ? { opacity: 0, x: 58, rotate: 3, scale: 0.88 }
-                      : { opacity: 0, y: 48, scale: 0.8 }
-                }
-                whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.66, delay: i * 0.07, type: "spring", stiffness: 210, damping: 24 }}
-                className="group flex h-full flex-col overflow-hidden border transition-transform duration-300 hover:-translate-y-1.5 hover:border-[#d9f747]"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="group flex h-full flex-col overflow-hidden border transition-transform duration-300 hover:-translate-y-1.5 hover:border-[#d9f747] transform-gpu [backface-visibility:hidden]"
                 style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
               >
-                <div className="relative aspect-[3/4] overflow-hidden" style={{ background: m.isCutout ? "#f8f7fa" : "var(--wash)" }}>
+                <div
+                  className="relative aspect-[3/4] overflow-hidden transform-gpu [backface-visibility:hidden]"
+                  style={{ background: m.isCutout ? "#ffffff" : "var(--wash)" }}
+                >
                   <img
                     src={m.image}
                     alt={m.name}
-                    className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${
-                      m.isCutout ? "object-contain object-bottom pt-4" : "object-cover"
+                    decoding="async"
+                    className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu [backface-visibility:hidden] ${
+                      m.isCutout ? "object-contain object-bottom" : "object-cover"
                     }`}
                     style={!m.isCutout ? { objectPosition: m.objectPosition || "50% 18%" } : undefined}
                   />
