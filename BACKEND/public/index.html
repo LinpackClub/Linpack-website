@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linpack Club – Attendance Testing Console</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Linpack Club – Attendance Management</h1>
+        <p class="subtitle">Temporary Backend Testing Interface (Vanilla HTML/CSS/JS)</p>
+      </div>
+      <div id="api-status" class="status-pill status-checking" title="Backend API connectivity">
+        Checking API...
+      </div>
+    </div>
+  </header>
+
+  <nav class="top-nav">
+    <div class="container nav-inner">
+      <a href="#csv-upload">1. CSV Upload</a>
+      <a href="#attendance-management">2. Attendance Management</a>
+      <a href="#attendance-history">3. Attendance History</a>
+      <a href="#attendance-reports">4. Attendance Reports</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Section 1: CSV Upload -->
+    <section id="csv-upload" class="card">
+      <div class="section-header">
+        <div>
+          <h2>1. CSV Upload &amp; Student Import</h2>
+          <p class="muted">
+            Expected CSV columns: <code>registrationNumber,name,email</code>
+          </p>
+        </div>
+        <button type="button" id="refresh-students-btn" class="btn btn-secondary">
+          Refresh Students
+        </button>
+      </div>
+
+      <form id="csv-upload-form" class="inline-form">
+        <label class="file-label" for="csv-file-input">
+          Select CSV File
+          <input type="file" id="csv-file-input" name="file" accept=".csv,text/csv" required />
+        </label>
+        <button type="submit" id="upload-csv-btn" class="btn btn-primary">
+          Upload CSV
+        </button>
+      </form>
+
+      <div id="csv-status" class="message-box hidden" role="status" aria-live="polite"></div>
+      <div id="csv-summary" class="stats-grid hidden"></div>
+      <div id="csv-issues" class="issues-panel hidden"></div>
+
+      <h3>Students (<span id="students-count">0</span>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Registration No.</th>
+              <th>Name</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody id="students-table-body">
+            <tr>
+              <td colspan="4" class="empty-cell">No students loaded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Attendance Management -->
+    <section id="attendance-management" class="card">
+      <div class="section-header">
+        <div>
+          <h2>2. Attendance Management</h2>
+          <p class="muted">Create a session, mark individual or bulk attendance, and test check-in/check-out.</p>
+        </div>
+        <button type="button" id="refresh-sessions-btn" class="btn btn-secondary">
+          Refresh Sessions
+        </button>
+      </div>
+
+      <!-- Create Session Form -->
+      <details class="sub-panel" open>
+        <summary>Create New Attendance Session</summary>
+        <form id="create-session-form" class="grid-form">
+          <div class="form-field">
+            <label for="session-name-input">Session Name</label>
+            <input type="text" id="session-name-input" placeholder="e.g. DSA Workshop #1" required />
+          </div>
+          <div class="form-field">
+            <label for="session-date-input">Date</label>
+            <input type="date" id="session-date-input" required />
+          </div>
+          <div class="form-field">
+            <label for="session-start-input">Start Time</label>
+            <input type="time" id="session-start-input" required />
+          </div>
+          <div class="form-field">
+            <label for="session-end-input">End Time</label>
+            <input type="time" id="session-end-input" required />
+          </div>
+          <div class="form-field form-actions">
+            <button type="submit" class="btn btn-primary">Create Session</button>
+          </div>
+        </form>
+        <div id="session-status" class="message-box hidden" role="status" aria-live="polite"></div>
+      </details>
+
+      <!-- Session Selection & Bulk Controls -->
+      <div class="controls-bar">
+        <div class="form-field session-picker">
+          <label for="attendance-session-select">Select Session</label>
+          <select id="attendance-session-select">
+            <option value="">-- Choose a session --</option>
+          </select>
+        </div>
+        <div class="bulk-buttons">
+          <button type="button" id="mark-all-present-btn" class="btn btn-secondary">All Present</button>
+          <button type="button" id="mark-all-absent-btn" class="btn btn-secondary">All Absent</button>
+          <button type="button" id="save-bulk-attendance-btn" class="btn btn-primary">
+            Save Attendance
+          </button>
+        </div>
+      </div>
+
+      <div id="attendance-status" class="message-box hidden" role="status" aria-live="polite"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reg. No.</th>
+              <th>Name</th>
+              <th>Status (Bulk Selection)</th>
+              <th>Check-In / Check-Out</th>
+              <th>Individual Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attendance-table-body">
+            <tr>
+              <td colspan="5" class="empty-cell">Upload students and select a session to manage attendance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Attendance History -->
+    <section id="attendance-history" class="card">
+      <div class="section-header">
+        <div>
+          <h2>3. Attendance History</h2>
+          <p class="muted">Search by registration number to view a student's complete attendance record.</p>
+        </div>
+      </div>
+
+      <form id="history-search-form" class="inline-form">
+        <input
+          type="text"
+          id="history-regno-input"
+          class="text-input"
+          placeholder="Enter registration number (e.g. 22BCE1001)"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Search History</button>
+      </form>
+
+      <div id="history-status" class="message-box hidden" role="status" aria-live="polite"></div>
+      <div id="history-student-info" class="info-banner hidden"></div>
+      <div id="history-summary" class="stats-grid hidden"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body">
+            <tr>
+              <td colspan="6" class="empty-cell">Search for a student to view attendance history.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Attendance Reports -->
+    <section id="attendance-reports" class="card">
+      <div class="section-header">
+        <div>
+          <h2>4. Attendance Reports</h2>
+          <p class="muted">Select a session to inspect attendance counts, percentage, and individual records.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="form-field session-picker">
+          <label for="report-session-select">Select Session</label>
+          <select id="report-session-select">
+            <option value="">-- Choose a session --</option>
+          </select>
+        </div>
+        <button type="button" id="load-report-btn" class="btn btn-primary">
+          Load Report
+        </button>
+      </div>
+
+      <div id="report-status" class="message-box hidden" role="status" aria-live="polite"></div>
+
+      <div id="report-summary" class="stats-grid hidden">
+        <div class="stat-card">
+          <span class="stat-label">Total Students</span>
+          <strong id="report-total-students">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Marked Records</span>
+          <strong id="report-total-marked">0</strong>
+        </div>
+        <div class="stat-card stat-present">
+          <span class="stat-label">Present</span>
+          <strong id="report-present">0</strong>
+        </div>
+        <div class="stat-card stat-absent">
+          <span class="stat-label">Absent</span>
+          <strong id="report-absent">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Unmarked</span>
+          <strong id="report-unmarked">0</strong>
+        </div>
+        <div class="stat-card stat-accent">
+          <span class="stat-label">Attendance % (Marked)</span>
+          <strong id="report-percentage">0%</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reg. No.</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+            </tr>
+          </thead>
+          <tbody id="report-table-body">
+            <tr>
+              <td colspan="6" class="empty-cell">Select a session and load its report.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Linpack Club Backend Testing UI &middot; Temporary interface served from <code>BACKEND/public/</code>.
+      Not for production use without authentication.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
