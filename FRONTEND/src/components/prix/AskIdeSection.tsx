@@ -4,6 +4,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Loader2, Terminal } from "lucide-react";
 import { answerLinpackQuery, SITE, SUGGESTED_QUERIES } from "@/data/club";
+import { AskTerminalMarkdown } from "@/components/prix/AskTerminalMarkdown";
+
+interface HistoryTurn {
+  role: "user" | "assistant";
+  content: string;
+}
 
 /**
  * Dark IDE Workbench band (--night #100f1b with glowing vertical aurora beam)
@@ -12,20 +18,56 @@ import { answerLinpackQuery, SITE, SUGGESTED_QUERIES } from "@/data/club";
 export function AskIdeSection() {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [history, setHistory] = useState<HistoryTurn[]>([]);
   const [output, setOutput] = useState<{ q: string; a: string } | null>({
     q: "What is LINPACK Club?",
     a: "LINPACK Club is the official MATLAB & Overleaf technical community at VIT Bhopal University (Est. 2023). Ask anything about upcoming events, Hack Matrix, MatlabVerse, workshops, research tracks, leadership, or how to join.",
   });
 
-  const run = (text?: string) => {
+  const run = async (text?: string) => {
     const clean = (text ?? query).trim();
     if (!clean || loading) return;
     if (text) setQuery(text);
     setLoading(true);
-    window.setTimeout(() => {
+
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL?.replace(/\/+$/, "") || "";
+      const res = await fetch(`${apiBase}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: clean,
+          sessionId,
+          history,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.reply) {
+        if (data.sessionId) setSessionId(data.sessionId);
+        setHistory((prev) => [
+          ...prev.slice(-4),
+          { role: "user", content: clean },
+          { role: "assistant", content: data.reply },
+        ]);
+        setOutput({ q: clean, a: data.reply });
+        return;
+      }
+
+      if (res.status === 429 && data.error) {
+        setOutput({ q: clean, a: data.error });
+        return;
+      }
+
+      // Fallback to local knowledge engine if API key is not configured (503) or unavailable
       setOutput({ q: clean, a: answerLinpackQuery(clean) });
+    } catch {
+      setOutput({ q: clean, a: answerLinpackQuery(clean) });
+    } finally {
       setLoading(false);
-    }, 650);
+    }
   };
 
   return (
@@ -148,9 +190,13 @@ export function AskIdeSection() {
                 {loading ? "Analysing query..." : `Response · "${output?.q}"`}
               </span>
             </div>
-            <p className="font-mono-tech text-[13px] leading-relaxed text-[#eae4ef]/90">
-              {loading ? "Querying LINPACK knowledge base..." : output?.a}
-            </p>
+            <div className="font-mono-tech text-[13px] leading-relaxed text-[#eae4ef]/90">
+              {loading ? (
+                <p>Querying LINPACK knowledge base...</p>
+              ) : (
+                <AskTerminalMarkdown content={output?.a ?? ""} />
+              )}
+            </div>
           </div>
         </motion.div>
       </div>
