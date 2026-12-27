@@ -1,8 +1,8 @@
-# Linpack Club – Attendance Management System Backend
+# Linpack Club – Backend APIs (Attendance & Chatbot)
 
-Backend REST API and temporary HTML testing interface for the **Linpack Club Attendance Management System**.
+Backend REST APIs (Attendance Management System + Groq AI Chatbot) and temporary HTML testing interface for the **Linpack Club website**.
 
-> **Note on Authentication:** This version intentionally leaves the APIs open for local development and testing because the repository does not yet define a shared auth layer. Before deploying to production, integrate the club website's authentication and admin authorization middleware (e.g., NextAuth session validation or JWT).
+> **Note on Authentication:** This version intentionally leaves the attendance APIs open for local development and testing because the repository does not yet define a shared auth layer. Before deploying to production, integrate the club website's authentication and admin authorization middleware (e.g., NextAuth session validation or JWT).
 
 ---
 
@@ -12,6 +12,7 @@ Backend REST API and temporary HTML testing interface for the **Linpack Club Att
 - **Framework:** Express.js 4
 - **Database:** PostgreSQL
 - **ORM:** Prisma ORM (`@prisma/client` + `prisma`)
+- **AI Chatbot:** Groq SDK (`groq-sdk`) + optional SheetDB logging
 - **CSV Upload & Parsing:** Multer + `csv-parser`
 - **Temporary Testing UI:** Plain HTML, CSS, and vanilla JavaScript (served by Express from `BACKEND/public/`)
 
@@ -29,13 +30,16 @@ BACKEND/
     script.js                   # Connects testing UI directly to the Express APIs
   src/
     config/
-      env.js                    # Loads .env and centralizes configuration
+      env.js                    # Loads .env.development / .env.production / .env
+      knowledgeBase.js          # Linpack AI Chatbot knowledge base & rules
       prisma.js                 # Shared PrismaClient instance
     controllers/
       student.controller.js     # Student & CSV upload HTTP handlers
       session.controller.js     # Session HTTP handlers
       attendance.controller.js  # Attendance & report HTTP handlers
+      chat.controller.js        # Groq AI Chatbot HTTP handler
     middleware/
+      rateLimiter.js            # Sliding-window IP rate limiter (10 req/min)
       upload.middleware.js      # Multer CSV validation, size limit, disk storage
       error.middleware.js       # Centralized error & 404 handling (Prisma, Multer, AppError)
     routes/
@@ -43,7 +47,10 @@ BACKEND/
       student.routes.js
       session.routes.js
       attendance.routes.js
+      chat.routes.js            # Mounts POST /api/chat
     services/
+      chatService.js            # Core chatbot validation, Groq, and logging logic
+      sheetLogger.js            # SheetDB chat logger helper
       csv.service.js            # Isolated CSV parsing, validation, dedup, cleanup
       student.service.js        # Student DB operations
       session.service.js        # Session DB operations
@@ -97,27 +104,29 @@ CREATE DATABASE linpack_attendance;
 
 ### Step 3: Configure Environment Variables
 
-Copy `.env.example` to `.env` inside `BACKEND/`:
+Copy `.env.development.example` to `.env.development` (for local development) or `.env.production.example` to `.env.production` (for production), or copy `.env.example` to `.env`:
 
 ```bash
 # macOS / Linux / Git Bash
-cp .env.example .env
+cp .env.development.example .env.development
 
 # Windows PowerShell
-Copy-Item .env.example .env
+Copy-Item .env.development.example .env.development
 ```
 
-Edit `BACKEND/.env` and replace `YOUR_PASSWORD` with your local PostgreSQL password:
+Edit `BACKEND/.env.development` (or `.env`) with your PostgreSQL password and `GROQ_API_KEY`:
 
 ```env
 PORT=5000
 NODE_ENV=development
 DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/linpack_attendance?schema=public"
 MAX_CSV_FILE_SIZE=5242880
-CORS_ORIGIN=*
+CORS_ORIGIN=http://localhost:3000
+GROQ_API_KEY="YOUR_GROQ_API_KEY"
+SHEETDB_API_URL=
 ```
 
-> **Security:** Never commit `.env` to Git. It is already listed in `BACKEND/.gitignore`.
+> **Security:** Never commit `.env`, `.env.development`, or `.env.production` to Git. All three are listed in `BACKEND/.gitignore`.
 
 ### Step 4: Generate Prisma Client & Run Migrations
 
@@ -302,6 +311,21 @@ curl -X POST http://localhost:5000/api/attendance/check-in \
 curl -X POST http://localhost:5000/api/attendance/check-out \
   -H "Content-Type: application/json" \
   -d '{ "studentId": 1, "sessionId": 1 }'
+```
+
+---
+
+### Chatbot
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `POST` | `/api/chat` | Send a user message (with optional `sessionId` and `history`) to the Groq AI Linpack Assistant |
+
+**Example – Chatbot Query:**
+```bash
+curl -X POST http://localhost:5000/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{ "message": "About LINPACK Club" }'
 ```
 
 ---

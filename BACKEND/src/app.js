@@ -11,6 +11,7 @@ const app = express();
 app.use(
   cors({
     origin: config.corsOrigin,
+    exposedHeaders: ['X-RateLimit-Remaining'],
   })
 );
 app.use(express.json({ limit: '2mb' }));

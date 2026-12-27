@@ -1,7 +1,7 @@
 {
-  "name": "linpack-attendance-backend",
+  "name": "linpack-club-backend",
   "version": "1.0.0",
-  "description": "Attendance Management System backend and temporary testing frontend for the Linpack Club website.",
+  "description": "Backend REST APIs (Attendance Management System + Groq AI Chatbot) for the Linpack Club website.",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -15,6 +15,8 @@
   "keywords": [
     "linpack",
     "attendance",
+    "chatbot",
+    "groq",
     "express",
     "prisma",
     "postgresql",
@@ -27,6 +29,7 @@
     "csv-parser": "^3.0.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "groq-sdk": "^1.6.0",
     "multer": "^2.0.2"
   },
   "devDependencies": {
