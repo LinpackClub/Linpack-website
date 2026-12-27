@@ -1,10 +1,16 @@
 # Dependencies
 node_modules/
+dist/
 
 # Environment variables (never commit secrets)
 .env
+.env.development
+.env.production
 .env.local
 .env.*.local
+!.env.example
+!.env.development.example
+!.env.production.example
 
 # Temporary uploaded CSV files
 uploads/*
