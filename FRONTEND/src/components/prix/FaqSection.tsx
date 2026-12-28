@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Plus, Search } from "lucide-react";
 
 const FAQS = [
@@ -16,8 +16,54 @@ const FAQS = [
 
 const CATS = ["All", "Membership", "Events", "Learning"] as const;
 
+/** Animates grid rows 0fr -> 1fr so the answer opens to its natural height without measuring it */
+function FaqItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+
+  return (
+    <div
+      className={`rounded-[14px] border transition-all duration-300 hover:border-[#d9f747]/70 ${
+        open ? "shadow-[0_10px_28px_rgba(0,0,0,0.08)]" : ""
+      }`}
+      style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
+    >
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((v) => !v)}
+          className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[14px] p-5 text-left font-display text-[16.5px] font-semibold"
+          style={{ color: "var(--ink)" }}
+        >
+          <span>{q}</span>
+          <span
+            className="faq-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 motion-reduce:transition-none"
+            style={{ borderColor: "var(--line-strong)", background: "var(--paper)", color: "var(--ink)" }}
+          >
+            <Plus className="h-4 w-4" />
+          </span>
+        </button>
+      </h3>
+      <div
+        id={id}
+        className={`grid transition-[grid-template-rows,opacity,visibility] duration-[380ms] ease-[var(--ease)] motion-reduce:transition-none ${
+          open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="mx-5 border-t pt-3.5 pb-5 text-[14.5px] leading-relaxed" style={{ borderColor: "var(--line)", color: "var(--soft)" }}>
+            {a}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
- * 2-column searchable native <details> FAQ on #f5effa wash matching Prix's #faq band.
+ * 2-column searchable FAQ on #f5effa wash matching Prix's #faq band.
  * Circular '+' buttons flip to electric chartreuse #d9f747 when expanded!
  */
 export function FaqSection() {
@@ -103,27 +149,10 @@ export function FaqSection() {
           </span>
         </div>
 
-        {/* 2-Column Native <details> Accordion — never stuck at opacity: 0 on filter changes! */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {/* 2-Column Accordion — never stuck at opacity: 0 on filter changes! */}
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           {filtered.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-[14px] border p-5 transition-all duration-200 hover:border-[#d9f747]/70 open:shadow-[0_10px_28px_rgba(0,0,0,0.08)]"
-              style={{ borderColor: "var(--line-strong)", background: "var(--card)" }}
-            >
-              <summary className="flex cursor-pointer items-center justify-between gap-4 font-display text-[16.5px] font-semibold" style={{ color: "var(--ink)" }}>
-                <span>{item.q}</span>
-                <span
-                  className="faq-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300"
-                  style={{ borderColor: "var(--line-strong)", background: "var(--paper)", color: "var(--ink)" }}
-                >
-                  <Plus className="h-4 w-4" />
-                </span>
-              </summary>
-              <p className="mt-3.5 border-t pt-3.5 text-[14.5px] leading-relaxed" style={{ borderColor: "var(--line)", color: "var(--soft)" }}>
-                {item.a}
-              </p>
-            </details>
+            <FaqItem key={item.q} q={item.q} a={item.a} />
           ))}
         </div>
       </div>

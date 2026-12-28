@@ -39,7 +39,6 @@ body {
 /* Description & paragraph typography set to classic Times New Roman */
 p,
 blockquote,
-details > p,
 .font-description {
   font-family: var(--font-description);
 }
@@ -68,18 +67,10 @@ p.font-editorial {
   background-size: 160px 160px;
 }
 
-details > summary {
-  list-style: none;
-}
-
-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-details[open] .faq-plus {
-  background: var(--accent);
-  border-color: var(--accent-border);
-  color: #261029;
+[aria-expanded="true"] .faq-plus {
+  background: var(--accent) !important;
+  border-color: var(--accent-border) !important;
+  color: #261029 !important;
   transform: rotate(45deg);
 }
 
