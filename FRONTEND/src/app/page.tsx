@@ -2,7 +2,6 @@ import { PrixHero } from "@/components/prix/PrixHero";
 import { CompatMarquee } from "@/components/prix/CompatMarquee";
 import { JourneySection } from "@/components/prix/JourneySection";
 import { PlumTracksBand } from "@/components/prix/PlumTracksBand";
-import { ImpactMapSection } from "@/components/prix/ImpactMapSection";
 import { CalendarImpactSection } from "@/components/prix/CalendarImpactSection";
 import { VoicesAccordionSection } from "@/components/prix/VoicesAccordionSection";
 import { AskIdeSection } from "@/components/prix/AskIdeSection";
@@ -17,7 +16,6 @@ export default function HomePage() {
       <CompatMarquee />
       <JourneySection />
       <PlumTracksBand />
-      <ImpactMapSection />
       <CalendarImpactSection />
       <VoicesAccordionSection />
       <AskIdeSection />

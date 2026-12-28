@@ -18,7 +18,7 @@ interface Spark {
 
 /**
  * Custom LINPACK Logo Cursor with rich interactive effects:
- * - Real /linpack/logo.png smoothly following pointer + subtle spin
+ * - Real /linpack/logo.webp smoothly following pointer + subtle spin
  * - Trailing glowing halo ring that expands & shifts chartreuse on links/buttons
  * - Expanding electric shockwave ripple on every click
  * - Subtle fading spark trail on pointer sweeps

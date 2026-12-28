@@ -12,7 +12,7 @@ export const RESEARCH_DOMAINS: ResearchDomain[] = [
     domain: "Signal Processing",
     summary:
       "Advancing wildlife conservation through open-source data visualization and animal movement tracking.",
-    image: "/linpack/animal.jpg",
+    image: "/linpack/animal.webp",
     href: "https://in.mathworks.com/company/mathworks-stories/open-source-app-tracks-and-maps-animal-movement-data.html",
   },
   {
@@ -20,7 +20,7 @@ export const RESEARCH_DOMAINS: ResearchDomain[] = [
     domain: "Image Processing",
     summary:
       "Single-photon camera technology enabling extreme data acquisition for next-gen computer vision.",
-    image: "/linpack/image2.jpg",
+    image: "/linpack/image2.webp",
     href: "https://in.mathworks.com/company/mathworks-stories/single-photon-camera-enables-extreme-data-acquisition-for-computer-vision-applications.html",
   },
   {
@@ -28,7 +28,7 @@ export const RESEARCH_DOMAINS: ResearchDomain[] = [
     domain: "Robotics",
     summary:
       "Autonomous battery-powered electric rail systems transforming freight safety and efficiency.",
-    image: "/linpack/image3.jpg",
+    image: "/linpack/image3.webp",
     href: "https://in.mathworks.com/company/mathworks-stories/autonomous-battery-powered-electric-vehicles-on-railroad-tracks-move-freight.html",
   },
   {
@@ -36,7 +36,7 @@ export const RESEARCH_DOMAINS: ResearchDomain[] = [
     domain: "AI / Control Systems",
     summary:
       "Model-based design embedding AI predictive maintenance algorithms into electrical systems.",
-    image: "/linpack/image4.jpg",
+    image: "/linpack/image4.webp",
     href: "https://in.mathworks.com/company/mathworks-stories/model-based-design-and-code-generation-embed-ai-powered-predictive-maintenance-algorithms-in-electrical-systems.html",
   },
   {
@@ -44,7 +44,7 @@ export const RESEARCH_DOMAINS: ResearchDomain[] = [
     domain: "Green Technology",
     summary:
       "Hydrogen fuel cell simulation bringing clean power to modern transportation systems.",
-    image: "/linpack/water.jpg",
+    image: "/linpack/water.webp",
     href: "https://in.mathworks.com/company/mathworks-stories/hydrogen-fuel-cell-development-brings-clean-power-to-transportation.html",
   },
   {
@@ -52,7 +52,7 @@ export const RESEARCH_DOMAINS: ResearchDomain[] = [
     domain: "Academia",
     summary:
       "Cloud-based Docker containers helping students master mathematical modeling interactively.",
-    image: "/linpack/image5.jpg",
+    image: "/linpack/image5.webp",
     href: "https://in.mathworks.com/company/mathworks-stories/cloud-based-docker-containers-help-mit-students-with-mathematical-modeling.html",
   },
 ];

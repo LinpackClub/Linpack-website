@@ -29,7 +29,7 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
     venue: "VIT Bhopal Auditorium",
     summary:
       "Welcome session introducing incoming members to MATLAB, Overleaf, research circles, and the 2026–27 LINPACK calendar.",
-    image: "/linpack/hero-image.jpg",
+    image: "/linpack/hero-image.webp",
     participants: "Open to All",
     status: "Scheduled",
   },
@@ -42,7 +42,7 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
     venue: "AB-1 Seminar Hall",
     summary:
       "Hands-on technical session building classification and image-processing pipelines inside MATLAB with live coding exercises.",
-    image: "/linpack/hero-image-2.jpg",
+    image: "/linpack/hero-image-2.webp",
     participants: "Registration Soon",
     status: "Scheduled",
   },
@@ -55,7 +55,7 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
     venue: "AR 102 & 103",
     summary:
       "Full-day campus build sprint challenging teams to prototype applied computational solutions and pitch to faculty judges.",
-    image: "/linpack/hackmatrix.png",
+    image: "/linpack/hackmatrix.webp",
     participants: "Solo / Duo / Squad",
     gallerySlug: "hack-matrix",
     status: "Scheduled",
@@ -69,7 +69,7 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
     venue: "Academic Block 1",
     summary:
       "Guided colloquium covering mathematical modeling, signal processing case studies, and typesetting research papers in Overleaf.",
-    image: "/linpack/image4.jpg",
+    image: "/linpack/image4.webp",
     participants: "Open Session",
     status: "Scheduled",
   },
@@ -82,7 +82,7 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
     venue: "Audi 1, AB-1 (VIT Bhopal)",
     summary:
       "High-intensity hybrid hackathon with online idea screening (PPT) followed by an offline prototype sprint. Solo ₹69 | Duo ₹89 | Squad ₹119.",
-    image: "/linpack/hackmatrix.png",
+    image: "/linpack/hackmatrix.webp",
     participants: "Solo / Duo / Squad",
     gallerySlug: "hack-matrix",
     status: "Completed",
@@ -155,12 +155,12 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
       "Registration tiers: ₹69 Solo · ₹89 Duo · ₹119 Squad (3–4 Members)",
       "Verified E-certificates for every participating student",
     ],
-    poster: "/linpack/hackmatrix.png",
+    poster: "/linpack/hackmatrix.webp",
     photos: [
-      "/linpack/hackmatrix.png",
-      "/linpack/hero-image.jpg",
-      "/linpack/hero-image-2.jpg",
-      "/linpack/event2.jpg",
+      "/linpack/hackmatrix.webp",
+      "/linpack/hero-image.webp",
+      "/linpack/hero-image-2.webp",
+      "/linpack/event2.webp",
     ],
   },
   {

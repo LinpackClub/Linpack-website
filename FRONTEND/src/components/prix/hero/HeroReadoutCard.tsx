@@ -98,10 +98,10 @@ export function HeroReadoutCard({
           Next metric
         </button>
         <Link
-          href="/#impact-map"
+          href="/#events"
           className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-[12.5px] font-medium text-white/90 hover:border-[#d9f747] hover:text-[#d9f747] transition-colors"
         >
-          <Play className="h-3 w-3 fill-current" /> Impact map
+          <Play className="h-3 w-3 fill-current" /> Explore events
         </Link>
       </div>
     </motion.div>

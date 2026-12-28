@@ -71,7 +71,7 @@ export const TEAM: TeamMember[] = [
     email: "ishan.23bce11718@vitbhopal.ac.in",
     phone: "+91 86010 45471",
     regNo: "23BCE11718",
-    image: "/linpack/scroller6.jpeg",
+    image: "/linpack/scroller6.webp",
     objectPosition: "50% 22%",
   },
 ];
@@ -94,7 +94,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Ayush Pandey",
     role: "Computer Science Student",
     department: "CSE Department",
-    image: "/linpack/Ayush.jpeg",
+    image: "/linpack/Ayush.webp",
     initials: "AP",
   },
   {
@@ -104,7 +104,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Abhinav Singh",
     role: "Engineering Student",
     department: "Computational Engineering",
-    image: "/linpack/Abhinav.jpeg",
+    image: "/linpack/Abhinav.webp",
     initials: "AS",
   },
   {
