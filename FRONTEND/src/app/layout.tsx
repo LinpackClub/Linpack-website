@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingFab } from "@/components/PrixMarks";
 import { PrixLoader } from "@/components/prix/PrixLoader";
 import { ScrollProgressBar } from "@/components/prix/ScrollProgressBar";
-import { LinpackCursor } from "@/components/prix/LinpackCursor";
+// import { LinpackCursor } from "@/components/prix/LinpackCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScroll>
             <ScrollProgressBar />
-            <LinpackCursor />
+            {/* <LinpackCursor /> */}
             <PrixLoader />
             <Navbar />
             <main className="min-h-screen">{children}</main>

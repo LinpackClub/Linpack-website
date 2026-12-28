@@ -58,6 +58,7 @@
   animation: reel-spin 12s linear infinite;
 }
 
+/* Custom cursor, disabled (see LinpackCursor.tsx)
 @media (pointer: fine) {
   body.has-linpack-cursor,
   body.has-linpack-cursor a,
@@ -68,6 +69,7 @@
     cursor: none !important;
   }
 }
+*/
 
 .reel-fab:hover .reel-ring-spin {
   animation-duration: 7.5s;
