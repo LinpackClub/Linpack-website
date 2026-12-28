@@ -27,16 +27,17 @@ export function HeroReadoutCard({
         x: rightX,
         background:
           "linear-gradient(160deg, #28292a 0%, #151618 38%, #0c0c0d 82%)",
-        borderColor: "var(--line-strong)",
+        borderColor: "rgba(255,255,255,0.1)",
       }}
       initial={{ x: 24, scale: 0.98 }}
       animate={{ x: 0, scale: 1 }}
       transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="relative lg:col-span-6 flex min-h-[224px] flex-col justify-between overflow-hidden border-b p-6 sm:p-8 text-[#f6f6ec]"
+      className="relative lg:col-span-6 flex min-h-[224px] flex-col justify-between overflow-hidden rounded-[28px] sm:rounded-[36px] border p-6 sm:p-8 text-[#f6f6ec]"
     >
       <svg
         viewBox="0 0 500 180"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+        preserveAspectRatio="xMaxYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-25 [mask-image:linear-gradient(90deg,transparent_45%,black_75%)]"
         fill="none"
       >
         <path

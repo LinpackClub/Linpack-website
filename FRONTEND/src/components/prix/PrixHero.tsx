@@ -15,7 +15,7 @@ import { HeroTitlePlate } from "./hero/HeroTitlePlate";
  * 3D Isometric Hardware Stack Hero:
  * - Left: Interactive 3-tier extruded isometric stack with 4 satellite icon tiles
  * - Right top: Dark LED dot-matrix metric readout synced to the active tile
- * - Right bottom: Theme-aware editorial plate with display headline and CTAs
+ * - Right bottom: Unboxed display headline and CTAs, set directly on the page
  */
 export function PrixHero() {
   const { theme } = useTheme();
@@ -50,22 +50,21 @@ export function PrixHero() {
   };
 
   return (
-    <section ref={heroRef} className="wrap pt-5 pb-12 sm:pt-7 sm:pb-16 overflow-x-clip">
-      <div
-        className="grid grid-cols-1 border shadow-[0_18px_50px_rgba(0,0,0,0.22)] lg:grid-cols-12 transition-colors duration-300"
-        style={{ borderColor: "var(--line-strong)", background: "var(--paper)" }}
-      >
+    <section ref={heroRef} className="wrap pt-5 pb-12 sm:pt-7 sm:pb-16">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
         {/* LEFT FULL-HEIGHT PANEL: Precision 3D Isometric Hardware Stack */}
         <motion.div
           style={{
             x: leftX,
-            borderColor: "var(--line-strong)",
-            background: isDark ? "#0f0e16" : "#fcfaff",
+            borderColor: "var(--line)",
+            background: isDark
+              ? "radial-gradient(120% 80% at 50% 100%, #241a3a 0%, #14111f 48%, #0f0e16 100%)"
+              : "radial-gradient(120% 80% at 50% 100%, #eadcfb 0%, #f6f0fd 48%, #ffffff 100%)",
           }}
           initial={{ x: -18 }}
           animate={{ x: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative lg:col-span-6 lg:row-span-2 flex min-h-[450px] sm:min-h-[540px] flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r p-5 sm:p-6 transition-colors duration-300"
+          className="relative lg:col-span-6 lg:row-span-2 flex min-h-[450px] sm:min-h-[540px] flex-col justify-between overflow-hidden rounded-[28px] sm:rounded-[36px] border p-5 sm:p-7 transition-colors duration-300"
         >
           {/* Top Bar */}
           <div
@@ -151,7 +150,7 @@ export function PrixHero() {
           onNext={() => setActiveIdx((i) => (i + 1) % HERO_NODES.length)}
         />
 
-        {/* BOTTOM-RIGHT PANEL: Theme-aware Editorial Plate */}
+        {/* BOTTOM-RIGHT: Unboxed headline and CTAs */}
         <HeroTitlePlate rightX={rightX} rightY={rightY} />
       </div>
     </section>

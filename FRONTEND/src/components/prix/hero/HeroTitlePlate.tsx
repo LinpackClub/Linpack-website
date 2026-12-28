@@ -16,13 +16,12 @@ export function HeroTitlePlate({ rightX, rightY }: HeroTitlePlateProps) {
       style={{
         x: rightX,
         y: rightY,
-        background: "var(--stone)",
         color: "var(--stone-ink)",
       }}
       initial={{ x: 24, scale: 0.98 }}
       animate={{ x: 0, scale: 1 }}
       transition={{ duration: 0.78, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-      className="relative lg:col-span-6 flex min-h-[286px] flex-col justify-between overflow-hidden p-6 sm:p-9 transition-colors duration-300"
+      className="relative lg:col-span-6 flex min-h-[286px] flex-col justify-center px-2 py-6 sm:px-8 sm:py-8 transition-colors duration-300"
     >
       <motion.div
         aria-hidden="true"
@@ -56,7 +55,7 @@ export function HeroTitlePlate({ rightX, rightY }: HeroTitlePlateProps) {
           href={SITE.joinFormUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-[#22241f] px-6 py-3 text-[14.5px] font-semibold text-white transition-all hover:bg-[#d9f747] hover:text-[#14120c] active:scale-[0.97]"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--stone-ink)] px-6 py-3 text-[14.5px] font-semibold text-[var(--stone)] transition-all hover:bg-[#d9f747] hover:text-[#14120c] active:scale-[0.97]"
         >
           Join LINPACK
           <ArrowUpRight className="h-4 w-4" />
