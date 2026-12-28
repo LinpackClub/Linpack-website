@@ -1,0 +1,127 @@
+.wrap {
+  width: var(--wrap);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.prix-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 4.9vw, 4.5rem);
+  font-weight: 560;
+  line-height: 1.03;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.prix-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4vw, 3.85rem);
+  font-weight: 550;
+  line-height: 1.05;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.prix-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 430;
+  letter-spacing: -0.025em;
+  font-size: 1.06em;
+}
+
+.prix-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dot-matrix-light {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dot-matrix-plum {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tag-pill {
+  display: inline-block;
+  padding: 0.08em 0.36em 0.14em;
+  border-radius: 0.3em;
+  font-weight: 560;
+  transition: transform 0.25s var(--ease-pop);
+}
+
+.tag-pill.citron {
+  background: var(--accent);
+  color: #261029;
+  transform: rotate(-1.6deg);
+}
+
+.tag-pill.peach {
+  background: var(--peach);
+  color: #261029;
+  transform: rotate(1.5deg);
+}
+
+.tag-pill.framed {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(217, 247, 71, 0.6);
+  color: var(--accent);
+  transform: rotate(-1deg);
+}
+
+.tag-pill:hover {
+  transform: rotate(0deg) translateY(-1px);
+}
+
+.code-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.2em 0.55em;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(216, 200, 220, 0.29);
+  color: #fdf8ff;
+  border-radius: 4px;
+  display: inline-block;
+  transition: transform 0.25s var(--ease-pop), border-color 0.25s ease;
+}
+
+.code-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.lime-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 0 0.14em;
+  color: #1f1221 !important;
+}
+
+.lime-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 14% -0.04em 6% -0.04em;
+  background: var(--accent);
+  z-index: -1;
+  transform: rotate(-1.2deg);
+}
